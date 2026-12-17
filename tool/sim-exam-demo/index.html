@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>设备模拟器 · 考题配置与练习</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="app-bar">
+  <div class="logo">🎓 设备模拟器 <small>考题系统 Demo</small></div>
+  <nav class="tabs">
+    <button data-tab="admin" class="active">🛠 配置考题</button>
+    <button data-tab="exam">📝 练习 / 考试</button>
+  </nav>
+  <div class="spacer"></div>
+  <button id="btnFactory" class="btn ghost" title="把模拟设备的数据恢复到出厂状态">恢复设备出厂数据</button>
+</header>
+
+<div class="workspace">
+  <section class="stage">
+    <div class="stage-bar">
+      <span id="recDot" class="rec-dot"></span>
+      <span id="stageStatus">正在启动模拟后端…</span>
+      <span class="spacer"></span>
+      <code id="stageUrl"></code>
+    </div>
+    <iframe id="device" title="设备页面"></iframe>
+  </section>
+
+  <!-- 配置面板 -->
+  <aside class="panel" id="panelAdmin">
+    <div class="card">
+      <input id="qTitle" class="input" placeholder="题目名称，如：将亮度调到 80 并保存">
+      <textarea id="qDesc" class="input" rows="2" placeholder="题目说明（考生可见）"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="btnRec" class="btn rec">● 开始录制</button>
+        <button id="btnRestore" class="btn" title="把设备恢复到本题的初始场景">⟲ 回到初始场景</button>
+      </div>
+      <div class="scene"><span id="sceneInfo">初始场景：未拍摄</span>
+        <button id="btnSnap" class="link" title="以当前页面和数据作为题目开始时的状态">重新拍摄</button></div>
+      <details class="help">
+        <summary>操作说明</summary>
+        <ul>
+          <li><b>录制</b>：开启后直接操作设备页面，单击、双击、拖动滑块、拖放、输入都会自动记录成步骤</li>
+          <li><kbd>Alt</kbd> + 单击：<b>只采集、不触发</b>，弹出面板选择单击 / 双击 / 悬停 / 调节 / 输入 / 拖放</li>
+          <li>先按住 <kbd>Alt</kbd>，鼠标移到元素上会出现蓝框预览；悬停时按 <kbd>Alt</kbd>+<kbd>C</kbd> 也能采集，适合鼠标一动菜单就收起的情况</li>
+          <li><kbd>Alt</kbd>+<kbd>H</kbd>：记录“悬停”前置步骤　<kbd>Alt</kbd>+<kbd>F</kbd>：冻结 / 解除悬停菜单　<kbd>Alt</kbd>+<kbd>Z</kbd>：撤销</li>
+          <li>拖放：Alt+单击起点 →“设为拖放起点”→ Alt+单击放置目标</li>
+          <li>考点按顺序判定；前置步骤不判分，只在目标看不见时用来提示</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card grow">
+      <div class="card-title">步骤 <span id="stepCount" class="muted"></span>
+        <span class="spacer"></span><button id="btnClear" class="link danger">清空</button></div>
+      <ol id="stepList" class="steps"></ol>
+      <div id="stepsEmpty" class="empty">还没有步骤。点击“开始录制”后操作设备页面，<br>或按住 Alt 单击页面元素进行采集。</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="btnSave" class="btn primary">💾 保存题目</button>
+        <button id="btnTry" class="btn">▶ 试做</button>
+        <button id="btnNew" class="btn">＋ 新建</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">题库 <span class="spacer"></span>
+        <label class="link">导入<input id="fileImport" type="file" accept=".json" hidden></label></div>
+      <ul id="qList" class="qlist"></ul>
+    </div>
+  </aside>
+
+  <!-- 练习面板 -->
+  <aside class="panel hidden" id="panelExam">
+    <div class="card">
+      <select id="examSelect" class="input"></select>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="practice" checked> 练习（高亮引导）</label>
+        <label><input type="radio" name="mode" value="exam"> 考试（无提示）</label>
+      </div>
+      <div class="row">
+        <button id="btnStart" class="btn primary">▶ 开始</button>
+        <button id="btnStop" class="btn">■ 结束</button>
+      </div>
+    </div>
+    <div class="card hidden" id="examInfo">
+      <h3 id="examTitle"></h3>
+      <p id="examDesc" class="muted"></p>
+      <div class="progress"><div id="progBar"></div></div>
+      <div class="stats">
+        <span>进度 <b id="stProg">0/0</b></span><span>错误 <b id="stWrong">0</b></span><span>用时 <b id="stTime">0:00</b></span>
+      </div>
+      <div id="feedback" class="feedback"></div>
+      <ol id="examSteps" class="steps compact"></ol>
+    </div>
+    <div class="card hidden result" id="resultCard"></div>
+  </aside>
+</div>
+
+<div id="toast" class="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

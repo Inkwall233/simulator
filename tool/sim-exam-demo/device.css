@@ -1,0 +1,80 @@
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#333;background:#eef1f5;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.topbar{display:flex;align-items:center;height:48px;padding:0 16px;background:#1f2d3d;color:#cfd8e3}
+.brand{font-weight:700;color:#fff;font-size:16px;margin-right:32px}
+.brand small{font-weight:400;color:#8aa0b8;margin-left:6px;font-size:12px}
+.nav,.dropdown{list-style:none;margin:0;padding:0}
+.nav{display:flex;height:100%}
+.nav-item{position:relative}
+.nav-item>a{display:block;padding:0 18px;line-height:48px}
+.nav-item>a:hover,.nav-item.active>a{background:#2b3d52;color:#fff}
+.nav-item.active>a{box-shadow:inset 0 -3px 0 #3a8ee6}
+/* 纯 CSS 悬停下拉菜单：不悬停时元素不可见，这正是采集/复现的难点 */
+.dropdown{display:none;position:absolute;left:0;top:100%;min-width:140px;background:#fff;color:#333;box-shadow:0 6px 16px rgba(0,0,0,.18);border-radius:0 0 4px 4px;z-index:10;padding:4px 0}
+.has-sub:hover>.dropdown{display:block}
+.dropdown li{position:relative}
+.dropdown a{display:block;padding:6px 16px;white-space:nowrap}
+.dropdown a:hover{background:#ecf5ff;color:#3a8ee6}
+.dropdown a.active{color:#3a8ee6;font-weight:600}
+.dropdown.sub{left:100%;top:-4px;border-radius:4px}
+.user{margin-left:auto;font-size:13px}
+main{padding:16px}
+.page{background:#fff;border-radius:6px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.page h2{margin:0 0 14px;font-size:16px}
+.loading{padding:40px;text-align:center;color:#999}
+.btn{font:inherit;padding:5px 16px;border:1px solid #dcdfe6;border-radius:4px;background:#fff;cursor:pointer}
+.btn:hover{border-color:#3a8ee6;color:#3a8ee6}
+.btn.primary{background:#3a8ee6;border-color:#3a8ee6;color:#fff}
+.btn.primary:hover{background:#66b1ff}
+.btn.danger{color:#f56c6c;border-color:#fbc4c4}
+/* 预览 */
+.preview{display:flex;gap:12px;height:calc(100vh - 80px);min-height:360px}
+.cam-list{width:180px;background:#fff;border-radius:6px;padding:10px;display:flex;flex-direction:column}
+.panel-title{font-weight:600;margin-bottom:6px}
+.cam-list ul{list-style:none;margin:0;padding:0;flex:1}
+.cam{padding:6px 8px;border-radius:4px;cursor:grab;user-select:none;display:flex;align-items:center;gap:6px}
+.cam:hover{background:#f2f6fc}
+.cam.is-playing{color:#3a8ee6}
+.cam .dot{width:8px;height:8px;border-radius:50%;background:#67c23a}
+.tip{font-size:12px;color:#999;margin:6px 0 0}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:#111;padding:4px;border-radius:6px}
+.cell{position:relative;background:#222;border:2px solid transparent;display:flex;align-items:center;justify-content:center;color:#666;overflow:hidden}
+.cell.is-selected{border-color:#3a8ee6}
+.cell.drag-over{border-color:#e6a23c;background:#332b1a}
+.cell-no{position:absolute;left:6px;top:4px;font-size:12px;color:#888;z-index:1}
+.video{position:absolute;inset:0;background:linear-gradient(160deg,#3d5a73 0%,#7a8f6a 55%,#4a4a3a 100%);display:flex;align-items:flex-end;justify-content:space-between;padding:6px 8px;color:#fff;font-size:12px}
+.video::before{content:"";position:absolute;left:20%;top:30%;width:30%;height:35%;background:rgba(255,255,255,.18);border-radius:4px}
+.video span{position:relative;text-shadow:0 1px 2px #000}
+/* 表单 */
+.form{max-width:520px}
+.form-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.form-row>label:first-child{width:80px;text-align:right;color:#606266;flex:none}
+.form-row input[type=text]{width:220px;padding:5px 8px;border:1px solid #dcdfe6;border-radius:4px;font:inherit}
+.form-row input[type=text]:focus{outline:none;border-color:#3a8ee6}
+.form-row input:disabled{background:#f5f7fa;color:#aaa}
+.form-row .err{color:#f56c6c;font-size:12px}
+.form-row .val{width:36px;text-align:right;color:#3a8ee6;font-variant-numeric:tabular-nums}
+.actions{padding-left:92px;display:flex;gap:10px}
+.image-layout{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.thumb{position:relative;width:320px;height:200px;border-radius:6px;overflow:hidden;flex:none}
+/* 仿 el-slider 的 DOM 结构 */
+.el-slider{flex:1;min-width:200px;padding:8px 0}
+.el-slider__runway{position:relative;height:6px;background:#e4e7ed;border-radius:3px;cursor:pointer}
+.el-slider__bar{position:absolute;left:0;top:0;height:100%;background:#409eff;border-radius:3px}
+.el-slider__button-wrapper{position:absolute;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;cursor:grab;outline:none;touch-action:none}
+.el-slider__button{width:16px;height:16px;border:2px solid #409eff;background:#fff;border-radius:50%;transition:transform .15s}
+.el-slider__button-wrapper.hover .el-slider__button,.el-slider__button-wrapper.dragging .el-slider__button,.el-slider__button-wrapper:focus-visible .el-slider__button{transform:scale(1.2)}
+.el-slider__tooltip{position:absolute;bottom:34px;padding:2px 8px;background:#303133;color:#fff;font-size:12px;border-radius:4px;display:none;white-space:nowrap}
+.el-slider__button-wrapper.hover .el-slider__tooltip,.el-slider__button-wrapper.dragging .el-slider__tooltip{display:block}
+table.info{border-collapse:collapse;min-width:420px}
+table.info th,table.info td{border:1px solid #ebeef5;padding:8px 12px;text-align:left}
+table.info th{background:#fafafa;width:120px;font-weight:500;color:#606266}
+.toast{position:fixed;left:50%;top:60px;transform:translateX(-50%);padding:8px 18px;border-radius:4px;background:#f0f9eb;color:#67c23a;border:1px solid #e1f3d8;display:none;z-index:99}
+.toast.error{background:#fef0f0;color:#f56c6c;border-color:#fde2e2}
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal-mask[hidden]{display:none}
+.modal{background:#fff;width:360px;border-radius:6px;padding:18px 20px}
+.modal h3{margin:0 0 10px;font-size:16px}
+.modal .actions{padding:0;justify-content:flex-end;margin-top:18px}
+.rebooting{position:fixed;inset:0;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:18px;z-index:60}

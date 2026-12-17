@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>NetCam 网络摄像机</title>
+<link rel="stylesheet" href="device.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">NetCam <small>IPC-2T</small></div>
+  <ul class="nav">
+    <li class="nav-item"><a href="#/preview" data-route="/preview">实时预览</a></li>
+    <li class="nav-item"><a href="#/playback" data-route="/playback">回放</a></li>
+    <li class="nav-item has-sub">
+      <a href="javascript:;" class="nav-trigger">配置 ▾</a>
+      <ul class="dropdown">
+        <li><a href="#/image" data-route="/image">图像设置</a></li>
+        <li><a href="#/network" data-route="/network">网络设置</a></li>
+        <li class="has-sub">
+          <a href="javascript:;">系统 ▸</a>
+          <ul class="dropdown sub">
+            <li><a href="#/info" data-route="/info">设备信息</a></li>
+            <li><a href="javascript:;" data-action="reboot">重启设备</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <div class="user">admin ▾</div>
+</header>
+<main id="main"></main>
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal-mask" hidden></div>
+<script src="device.js"></script>
+</body>
+</html>
